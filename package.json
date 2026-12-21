@@ -1,0 +1,11 @@
+{
+  "name": "leetcode-mern",
+  "version": "1.0.0",
+  "private": true,
+  "description": "MERN LeetCode project monorepo (backend and frontend)",
+  "scripts": {
+    "start": "npm --prefix backend start",
+    "dev": "npm --prefix backend run dev",
+    "install:backend": "npm --prefix backend install"
+  }
+}
