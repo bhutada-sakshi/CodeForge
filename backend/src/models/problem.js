@@ -11,14 +11,27 @@ const problemSchema = new Schema({
         type:String,
         required:true 
     },
-    diffculity:{
+    difficulty:{
         type:String,
         enum:['easy','medium','hard'],
         required:true
     },
     tags:{
         type:String,
-        enum:['array','linkedlist','graph','dp'],
+        enum:['array',
+        'string',
+        'linkedlist',
+        'stack',
+        'queue',
+        'tree',
+        'graph',
+        'dp',
+        'greedy',
+        'backtracking',
+        'binarysearch',
+        'heap',
+        'trie',
+        'hashing'],
         required:true
     },
     visibleTestCases:[

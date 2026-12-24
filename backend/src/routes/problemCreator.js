@@ -1,7 +1,9 @@
 const express = require('express');
 const problemRouter = express.Router();
-const adminMiddleware = require('../middleware/adminMiddleware');
-const createProblem = require("../controllers/userProblem.js");
+const adminMiddleware = require('../middleware/adminMiddleware.js');
+const {createProblem,updateProblem,deleteProblem,getProblemById,getAllProblem} = require('../controllers/userProblem');
+const userMiddleware = require('../middleware/userMiddleware.js')
+//const createProblem = require("../controllers/userProblem.js");
 
 
 
@@ -10,14 +12,15 @@ const createProblem = require("../controllers/userProblem.js");
 // update
 // delete
 problemRouter.post("/create",adminMiddleware, createProblem);
-// problemRouter.get("/:id",updateProblem);
-// problemRouter.delete("/:id",deleteProblem);
+problemRouter.put("/update/:id",adminMiddleware, updateProblem);
+problemRouter.delete("/delete/:id",adminMiddleware, deleteProblem);
 
-// // fetch
-// problemRouter.get("/id",getProblemById);
-// problemRouter.get("/",getAllproblem);
-// problemRouter.get("/user",solvedAllProblembyUser);
+// fetch
+problemRouter.get("/problemById/:id",userMiddleware, getProblemById);
+problemRouter.get("/getAllProblem",userMiddleware, getAllProblem);
+//problemRouter.get("problemSolved/user",userMiddleware, solvedAllProblembyUser);
 
 module.exports = problemRouter;
 
 
+  
