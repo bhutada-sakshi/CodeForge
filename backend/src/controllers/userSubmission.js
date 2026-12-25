@@ -88,7 +88,59 @@ const submitCode = async (req,res)=>{
 
     await submittedResult.save();
 
+    //req.result = user ki information hai 
+    //Problem Id ko insert karega userschema ke problem solved mai if it not presenr 
+    if(!req.result.problemSolved.includes(problem)){
+        req.result.problemSolved.push(problemId);
+        await req.result.save();
+    }
+     
     res.status(201).send(submittedResult);
+
+
+    }
+    catch (err) {
+        res.status(500).send("Internal Server Error "+ err);
+    }
+}
+
+const runCode = async(req,res)=>{
+
+    try {
+        const userId = req.result._id;
+        const problemId = req.params.id;
+
+        const{code,language} = req.body;
+
+        if(!userId||!code||!language){
+            return res.status(400).send("Some field is Missing");
+        }
+
+        // fetch problem fromm database 
+
+        const problem = await Problem.findById(problemId);
+        // console.log("Problem:", problem);
+        // console.log("Hidden Test Cases:", problem?.hiddenTestCases);
+
+        //testcases(hidden)
+
+        // wandbox ko code submit krna hai 
+        const languageId = getLanguageById(language);
+        const submissions = problem.visibleTestCases.map((testcase)=>({
+                source_code:code,
+                language_id: languageId,
+                stdin: testcase.input,
+                expected_output: testcase.output
+            })); 
+
+        const submitResult = await submitBatch(submissions);   
+
+        const resultToken = submitResult.map((value)=>value.token);
+        
+        const testResult = await submitToken(resultToken);
+     
+        res.status(201).send(testResult);
+
 
     }
     catch (err) {
@@ -97,4 +149,5 @@ const submitCode = async (req,res)=>{
 }
 
 
-module.exports = submitCode;
+
+module.exports = {submitCode,runCode};

@@ -32,14 +32,25 @@ const userSchema = new Schema({
         default: 'user'
     },
    problemSolved:{
-        type: [String]
+        type:[{
+            type:Schema.Types.ObjectId,
+            ref:'problem'
+        }],
+        unique:true
     },
-    password:{
+    password:{ 
         type:String,
         required: true
     }
 },{
     timestamps:true
+});
+
+//pre post opertaions , first it eill excute thatt request then these request
+userSchema.post('findOneAndDelete', async function (userInfo) {
+    if (userInfo) {
+      await mongoose.model('submission').deleteMany({ userId: userInfo._id });
+    }
 });
 
 

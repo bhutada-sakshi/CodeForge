@@ -1,5 +1,6 @@
 const {getLanguageById,submitBatch,submitToken} = require('../utils/problemUtility.js');
 const Problem = require('../models/problem.js');
+const Submission = require('../models/submission.js');
 
 const createProblem = async (req,res)=>{
 
@@ -229,8 +230,43 @@ const getAllProblem = async(req,res)=>{
     }
 }
 
+const solvedAllProblembyUser = async(req,res)=>{
+
+    try{
+
+        const userId = req.result._id;
+
+        const user = await User.findById(userId).populate({
+            path:"problemSolved",
+            select:"_id title difficulty tags"
+        });
+
+        res.status(200).send(user.problemSolved);
+
+    }
+    catch(err){
+    }
+}
+
+const submittedProblem = async (req,res) => {
+    try{
+        const userId = req.result._id;
+        const problemId = req.params.pid;
+
+        const ans = Submission.find({userId,problemId});
+
+        res.staus(200).send(ans);
+
+        if(ans.length==0)
+            res.status(200).send("No submission");
+    }
+    catch(err){
+        res.status(500).send("Intenal Server Error");
+    }
+}
 
 
 
-module.exports = {createProblem,updateProblem,deleteProblem,getProblemById,getAllProblem};
+
+module.exports = {createProblem,updateProblem,deleteProblem,getProblemById,getAllProblem,solvedAllProblembyUser,submittedProblem};
 

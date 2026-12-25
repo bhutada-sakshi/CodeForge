@@ -4,8 +4,7 @@ const Schema = mongoose.Schema;
 const submissionSchema = new Schema({
     userId: {
         type: Schema.Types.ObjectId,
-        ref:'user',
-        required: true 
+        ref:'user'
     },
     problemId:{
         type: Schema.Types.ObjectId,
@@ -43,10 +42,12 @@ const submissionSchema = new Schema({
         default: 0
     }
 },{
-    timestamps: true
-    
+    timestamps: true 
 });
 
+
+submissionSchema.index({userId:1 , problemId:1});
+//learn b+ tree index indexing in backend
 
 const Submission = mongoose.model('submission',submissionSchema);
 

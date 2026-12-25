@@ -3,7 +3,7 @@ const validate = require("../utils/validators");
 const bcrypt = require("bcrypt");
 const jwt = require("jsonwebtoken");
 const redisClient = require("../config/redis");
-
+const Submission = require("../models/submission");
 
 
 const register = async (req,res)=>{
@@ -101,5 +101,24 @@ const adminRegister = async(req,res)=>{
     }
 }
 
+const deleteProfile = async(req,res)=>{
+    try{
+        const userId = req.result._id;
 
-module.exports = { register,login,logout,adminRegister};
+        //userSchema delete
+        await User.findByIdAndDelete(userId);
+
+        //submission bhi delete
+        Submission.deleteMany({userId});
+
+        res.status(200).send("Deleted Sucessfully"); 
+    }
+    catch(err){
+
+        res.status(500).send("Internal Server Error");
+    }
+}
+
+
+
+module.exports = { register,login,logout,adminRegister,deleteProfile};
